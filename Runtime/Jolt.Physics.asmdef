@@ -1,0 +1,9 @@
+{
+    "name": "Jolt.Physics",
+    "rootNamespace": "Jolt",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "autoReferenced": true
+}
