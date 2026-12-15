@@ -4,20 +4,20 @@ Runs [Jolt Physics](https://github.com/jrouwe/JoltPhysics) 5.7 inside Unity on W
 
 **Unofficial.** This package is not made, reviewed or endorsed by the authors of Jolt Physics.
 
-**Preview.** The native library and C# scripts pass automated tests on Linux, and the Windows DLL is built from the same code, but this first version hasn't yet been run inside the Unity Editor. Try it in a copy of your project and [report problems](https://github.com/aionstech/jolt-physics-unity/issues).
+**Tested** in Unity 6000.0 (Unity 6) on Windows x64: the included play mode tests pass, covering resting contact, impulses, capsule orientation and mesh fallback. [Report problems here](https://github.com/aionstech/jolt-physics-unity/issues).
 
 ## Install
 
 In Unity: **Window > Package Manager > + > Add package from git URL**, and enter:
 
 ```
-https://github.com/aionstech/jolt-physics-unity.git#v0.1.0
+https://github.com/aionstech/jolt-physics-unity.git#v0.1.1
 ```
 
 Or add this line to `Packages/manifest.json` under `dependencies`:
 
 ```
-"com.aions.jolt-physics": "https://github.com/aionstech/jolt-physics-unity.git#v0.1.0"
+"com.aions.jolt-physics": "https://github.com/aionstech/jolt-physics-unity.git#v0.1.1"
 ```
 
 Unity sets `JoltUnity.dll` to Editor + Windows x86_64.
@@ -37,7 +37,7 @@ From scripts:
 
 ```csharp
 var body = GetComponent<Jolt.JoltBody>();
-body.AddImpulse(Vector3.up * 5f);   // N·s
+body.AddImpulse(Vector3.up * 5f);   // NÂ·s
 body.AddForce(transform.forward * 200f); // N, over the next step
 body.Velocity = Vector3.zero;
 body.Teleport(spawnPoint.position, spawnPoint.rotation);
@@ -63,6 +63,10 @@ Mesh colliders need **Read/Write** ticked in the mesh's import settings.
 - No collision callbacks, triggers, raycasts against Jolt bodies, joints or vehicles yet. The C API in `Native~/JoltUnity.cpp` is where to add them.
 - Scale is read once, when the body is created. Disable and re-enable the JoltBody after changing it.
 - Jolt's default linear damping (0.05) applies, so bodies lose a little speed over time, unlike a Unity Rigidbody with zero drag.
+
+## Tests
+
+Play mode tests live in `Tests/Runtime`. To run them, add `"testables": ["com.aions.jolt-physics"]` to your project's `Packages/manifest.json`, then open Window > General > Test Runner > PlayMode.
 
 ## Rebuilding the DLL
 

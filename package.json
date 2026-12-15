@@ -1,8 +1,8 @@
 {
   "name": "com.aions.jolt-physics",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "Jolt Physics for Unity (Unofficial)",
-  "description": "Unofficial, preview: runs Jolt Physics 5.7 (github.com/jrouwe/JoltPhysics) in Unity on Windows x64. Add a JoltBody next to a Box, Sphere, Capsule or Mesh collider and Jolt simulates it instead of PhysX. Not affiliated with Jolt Physics.",
+  "description": "Unofficial: runs Jolt Physics 5.7 (github.com/jrouwe/JoltPhysics) in Unity on Windows x64. Add a JoltBody next to a Box, Sphere, Capsule or Mesh collider and Jolt simulates it instead of PhysX. Not affiliated with Jolt Physics.",
   "unity": "2021.3",
   "license": "MIT",
   "keywords": ["physics", "jolt", "native-plugin"],
